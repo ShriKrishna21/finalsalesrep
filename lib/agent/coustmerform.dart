@@ -525,7 +525,7 @@ class _CoustmerState extends State<Coustmer> {
               labelText: 'OTP',
               border: OutlineInputBorder(),
             ),
-            maxLength: 6,
+            maxLength: 4,
           ),
           actions: [
             TextButton(
@@ -927,7 +927,7 @@ class _CoustmerState extends State<Coustmer> {
                   ),
                   const SizedBox(height: 15),
                   Text(
-                    localizations.subscriptionDetails,
+                    localizations.subscriberDetails,
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 18,

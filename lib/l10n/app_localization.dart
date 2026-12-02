@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'OK'**
   String get ok;
 
+  /// No description provided for @subscriberDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriber Details'**
+  String get subscriberDetails;
+
   /// No description provided for @pleasefillrequiredfields.
   ///
   /// In en, this message translates to:

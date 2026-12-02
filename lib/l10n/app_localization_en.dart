@@ -39,6 +39,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ok => 'OK';
 
   @override
+  String get subscriberDetails => 'Subscriber Details';
+
+  @override
   String get pleasefillrequiredfields =>
       'Please fill the following required fields:';
 
