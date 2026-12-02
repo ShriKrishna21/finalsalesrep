@@ -39,6 +39,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get ok => 'సరే';
 
   @override
+  String get subscriberDetails => 'సబ్‌స్క్రైబర్ వివరాలు';
+
+  @override
   String get pleasefillrequiredfields =>
       'దయచేసి కింది తప్పనిసరి వివరాలను నమోదు చేయండి:';
 

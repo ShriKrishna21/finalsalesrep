@@ -165,25 +165,36 @@ class _AgentscreenState extends State<Agentscreen> {
     );
   }
 
-  Future<void> _initializeData() async {
-    if (mounted) {
-      setState(() => _isLoading = true);
-    }
 
-    try {
-      await Future.wait([
-        checkApiTime("Agent Data", loadAgentData),
-        checkApiTime("Work Status", loadWorkStatus),
-        checkApiTime("One Day History", loadOnedayHistory),
-        // checkApiTime("Selfie Times", fetchSelfieTimes),
-        checkApiTime("Agency SQLite", fetchAgencies),
-      ]);
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
-    }
+
+
+
+Future<void> _initializeData() async {
+  setState(() {
+    _isLoading = true;
+  });
+
+  await Future.wait([
+    checkApiTime("Agent Data", loadAgentData),
+    checkApiTime("Work Status", loadWorkStatus),
+    checkApiTime("One Day History", loadOnedayHistory),
+    checkApiTime("Agency SQLite", fetchAgencies),
+  ]);
+
+  if (mounted) {
+    setState(() {
+      _isLoading = false;
+    });
   }
+
+  // Load Shift Details separately in the background
+  fetchSelfieTimes();
+}
+
+
+
+
+
 
   Future<void> checkApiTime(
     String name,
@@ -546,47 +557,86 @@ class _AgentscreenState extends State<Agentscreen> {
     });
   }
 
-  Future<void> fetchSelfieTimes() async {
+ Future<void> fetchSelfieTimes() async {
+  if (mounted) {
+    setState(() {
+      _isLoadingSelfieSessions = true;
+    });
+  }
+
+  try {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('apikey');
     final userId = prefs.getInt('id');
+
     if (token == null || userId == null) {
       _showErrorSnackBar("Missing token or user ID");
       return;
     }
+
+
+
+
+
     // if (!(await _isOnline())) {
     //   debugPrint("Offline mode: Skipping selfie times fetch");
     //   _showErrorSnackBar("Offline mode: Selfie times not fetched.");
     //   return;
     // }
-    try {
-      final response = await http.post(
-        Uri.parse(CommonApiClass.todayselfies),
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({
-          "params": {"token": token, "user_id": userId}
-        }),
-      );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final selfieData = SelfieTimesResponse.fromJson(data);
-        if (selfieData.success) {
+
+final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+
+
+
+
+    final response = await http.post(
+      Uri.parse(CommonApiClass.todayselfies),
+      headers: {"Content-Type": "application/json"},
+     body: jsonEncode({
+  "params": {
+    "token": token,
+    "user_id": userId,
+    "from_date": today,
+    "to_date": today,
+  }
+}),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final selfieData = SelfieTimesResponse.fromJson(data);
+
+      if (selfieData.success) {
+        if (mounted) {
           setState(() {
             _selfieSessions = selfieData.sessions ?? [];
           });
-        } else {
-          _showErrorSnackBar("Failed to fetch selfie times");
         }
       } else {
-        _showErrorSnackBar(
-            "Failed to fetch selfie times: ${response.statusCode}");
+        _showErrorSnackBar("Failed to fetch selfie times");
       }
-    } catch (e) {
-      debugPrint("Error fetching selfie times: $e");
-      _showErrorSnackBar("Error fetching selfie times");
+    } else {
+      _showErrorSnackBar(
+        "Failed to fetch selfie times: ${response.statusCode}",
+      );
+    }
+  } catch (e) {
+    debugPrint("Error fetching selfie times: $e");
+    _showErrorSnackBar("Error fetching selfie times");
+  } finally {
+    if (mounted) {
+      setState(() {
+        _isLoadingSelfieSessions = false;
+      });
     }
   }
-
+}
+  
+  
+  
+  
+  
+  
   Future<void> loadWorkStatus() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -1127,7 +1177,7 @@ class _AgentscreenState extends State<Agentscreen> {
       await Future.wait([
         loadOnedayHistory(),
         // fetchFullRouteMap(),
-        // fetchSelfieTimes(),
+        fetchSelfieTimes(),
         fetchAgencies(),
       ]);
     } catch (e) {
@@ -1440,7 +1490,7 @@ class _AgentscreenState extends State<Agentscreen> {
                           MaterialPageRoute(
                               builder: (_) => const Onedayhistory())),
                       child: _buildInfoRow(localizations.enrollments,
-                          "${records.length} ${records.length == 1 ? '' : 's'} "),
+                          "${records.length} ${records.length == 1 ? '' : ''} "),
                     ),
                     // ElevatedButton(
                     //     onPressed: () {
