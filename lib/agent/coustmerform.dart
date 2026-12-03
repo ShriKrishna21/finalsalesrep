@@ -1431,23 +1431,33 @@ class _CoustmerState extends State<Coustmer> {
                     ),
                   const SizedBox(height: 20),
                   TextFormField(
-                    controller: mobile,
-                    maxLength: 10,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
-                      ),
-                      labelText: localizations.mobilenumber,
-                      errorText: null,
-                    ),
-                    validator: (value) {
-                      if (value == null || value.length < 10) {
-                        return "Mobile number must be 10 digits";
-                      }
-                      return null;
-                    },
-                  ),
+  controller: mobile,
+  maxLength: 10,
+  keyboardType: TextInputType.phone,
+  decoration: InputDecoration(
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+    ),
+    label: RichText(
+      text: TextSpan(
+        text: localizations.mobilenumber,
+        style: const TextStyle(color: Colors.black54),
+        children: const [
+          TextSpan(
+            text: ' *',
+            style: TextStyle(color: Colors.red),
+          ),
+        ],
+      ),
+    ),
+  ),
+  validator: (value) {
+    if (value == null || value.length != 10) {
+      return "Mobile number must be 10 digits";
+    }
+    return null;
+  },
+),
                   const SizedBox(height: 20),
                   Center(
                     child: _isLoading

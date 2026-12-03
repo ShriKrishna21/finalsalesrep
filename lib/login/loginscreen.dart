@@ -123,7 +123,7 @@ class _LoginscreenState extends State<Loginscreen> {
 
       if (result.role == 'agent' && result.status != 'active') {
         _showSnack(
-            'Your agent account status is "${result.status}". Please contact admin.');
+            'Your agent account status is "${result.status}". Please contact CirculationIncharge.');
         setState(() => _isLoading = false);
         return;
       }
@@ -247,7 +247,7 @@ try {
         ),
         backgroundColor: background,
         behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 10),
       ),
     );
   }
@@ -279,7 +279,7 @@ try {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset("assets/images/esanchaya_survey.png",
+                          Image.asset("assets/images/logo.jpg",
                               height: MediaQuery.of(context).size.height / 4),
                           const SizedBox(height: 20),
                           TextFormField(

@@ -63,9 +63,14 @@ class _ApproveAgentsState extends State<ApproveAgents> {
       if (resp.statusCode == 200) {
         final data = jsonDecode(resp.body);
         final listUsers = UnitwiseAgent.fromJson(data).result?.users ?? [];
+                final pending =
+            listUsers.where((u) => u.status == 'un_activ').toList();
+
+        // Newest first (higher id = more recent)
+        pending.sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0));
+
         setState(() {
-          agents =
-              listUsers.where((u) => u.status == 'un_activ').toList();
+          agents = pending;
           loading = false;
         });
       } else {
@@ -82,7 +87,7 @@ class _ApproveAgentsState extends State<ApproveAgents> {
     }
   }
 
-  Future<void> _approveAgent(Users agent) async {
+    Future<void> _approveAgent(Users agent) async {
     setState(() {
       approving = true;
       approvingUserId = agent.id;
@@ -92,39 +97,108 @@ class _ApproveAgentsState extends State<ApproveAgents> {
     final token = prefs.getString('apikey');
     final sessionId = prefs.getString('session_id');
 
-    final resp = await http.post(
-      Uri.parse(apiApproveUrl),
-      headers: {
-        'Content-Type': 'application/json',
-        'Cookie': 'session_id=$sessionId',
-      },
-      body: jsonEncode({
-        "params": {
-          "user_id": agent.id.toString(),
-          "token": token,
-          "status": "active"
-        }
-      }),
-    );
+    bool success = false;
+    String msg;
 
-    final msg = (resp.statusCode == 200)
-        ? ApproveAgent.fromJson(jsonDecode(resp.body))
-                .result
-                ?.message ??
-            "approveSuccess"
-        : 'Server error: ${resp.statusCode}';
+    try {
+      final resp = await http.post(
+        Uri.parse(apiApproveUrl),
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': 'session_id=$sessionId',
+        },
+        body: jsonEncode({
+          "params": {
+            "user_id": agent.id.toString(),
+            "token": token,
+            "status": "active"
+          }
+        }),
+      );
+
+      if (resp.statusCode == 200) {
+        success = true;
+        msg = "Promoter has been approved";
+      } else {
+        msg = 'Server error: ${resp.statusCode}';
+      }
+    } catch (e) {
+      msg = 'Network error: $e';
+    }
+
+    if (!mounted) return;
 
     setState(() {
-      agents.removeWhere((a) => a.id == agent.id);
+      if (success) agents.removeWhere((a) => a.id == agent.id);
       approving = false;
       approvingUserId = null;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg)),
+    if (success) {
+      _showSuccessDialog(msg);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(msg), backgroundColor: Colors.red),
+      );
+    }
+  }
+  void _showSuccessDialog(String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.green.withOpacity(0.12),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.check_circle,
+                color: Colors.green,
+                size: 64,
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              "Success",
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.only(bottom: 16),
+        actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text("OK"),
+          ),
+        ],
+      ),
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
