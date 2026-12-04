@@ -257,7 +257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterAddressName => 'Please Enter Address Name';
 
   @override
-  String get pleaseEnterMobileNumber => 'Please Enter Your Mobile Number';
+  String get pleaseEnterMobileNumber => 'Please enter mobile number';
 
   @override
   String get houseVisited => 'House\'s Visited';
@@ -803,4 +803,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enrollments => 'Enrollments';
+
+  @override
+  String get newuser => 'New User';
+
+  @override
+  String get conversion => 'Conversion';
+
+  @override
+  String get oldeenaduuser => 'Old Eenadu User';
+
+  @override
+  String get sakshi => 'Sakshi';
+
+  @override
+  String get andhraJyothi => 'Andhra Jyothi';
+
+  @override
+  String get namastheTelangana => 'Namasthe Telangana';
+
+  @override
+  String get deccanChronicle => 'Deccan Chronicle';
+
+  @override
+  String get timesOfIndia => 'Times Of India';
+
+  @override
+  String get theHindu => 'The Hindu';
+
+  @override
+  String get others => 'Others';
+
+  @override
+  String get currentNewspaper => 'Current Newspaper';
+
+  @override
+  String get otherNewspaper => 'Other Newspaper';
+
+  @override
+  String get farmer => 'Farmer';
+
+  @override
+  String get doctor => 'Doctor';
+
+  @override
+  String get teacher => 'Teacher';
+
+  @override
+  String get lawyer => 'Lawyer';
+
+  @override
+  String get artist => 'Artist';
+
+  @override
+  String get jobType => 'Job Type';
+
+  @override
+  String get governmentJob => 'Government Job';
+
+  @override
+  String get privateJob => 'Private Job';
+
+  @override
+  String get central => 'Central';
+
+  @override
+  String get psu => 'PSU';
+
+  @override
+  String get state => 'State';
+
+  @override
+  String get jobDesignation => 'Job Designation';
+
+  @override
+  String get jobDepartment => 'Job Department';
+
+  @override
+  String get nameCannotBeEmpty => 'Name cannot be empty';
+
+  @override
+  String get houseNumberCannotBeEmpty => 'House number cannot be empty';
+
+  @override
+  String get ageCannotBeEmpty => 'Age cannot be empty';
+
+  @override
+  String get pleaseSelectCustomerType => 'Please select customer type';
+
+  @override
+  String get enterValidIndianMobileNumber =>
+      'Enter a valid Indian mobile number';
+
+  @override
+  String get agencyRequired => 'Agency Required';
+
+  @override
+  String get pleaseAssignAgencyToProceed =>
+      'Please assign an agency to proceed with the customer form.';
 }

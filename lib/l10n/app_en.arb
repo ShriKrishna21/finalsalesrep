@@ -275,7 +275,46 @@
   "noOfflineAttendanceSaved":"No Offline Attendance Saved",
   "workStarted":"Work Started",
   "errorLoadingImage":"Error Loading Image",
-  "enrollments": "Enrollments"
+  "enrollments": "Enrollments",
+  "newuser":"New User",
+  "conversion":"Conversion",
+  "oldeenaduuser":"Old Eenadu User",
+  "sakshi": "Sakshi",
+  "andhraJyothi": "Andhra Jyothi",
+  "namastheTelangana": "Namasthe Telangana",
+  "deccanChronicle": "Deccan Chronicle",
+  "timesOfIndia": "Times Of India",
+  "theHindu": "The Hindu",
+  "others": "Others",
+  "currentNewspaper": "Current Newspaper",
+  "otherNewspaper": "Other Newspaper",
+    "farmer": "Farmer",
+  "doctor": "Doctor",
+  "teacher": "Teacher",
+  "lawyer": "Lawyer",
+  "artist": "Artist",
+  "jobType": "Job Type",
+   "governmentJob": "Government Job",
+  "privateJob": "Private Job",
+  "central": "Central",
+  "psu": "PSU",
+  "state": "State",
+   "governmentJob": "Government Job",
+  "jobDesignation": "Job Designation",
+  "jobDepartment": "Job Department",
+    "houseNumber": "House Number",
+    "nameCannotBeEmpty": "Name cannot be empty",
+  "houseNumberCannotBeEmpty": "House number cannot be empty",
+  "ageCannotBeEmpty": "Age cannot be empty",
+   "pleaseSelectCustomerType": "Please select customer type",
+  "pleaseEnterMobileNumber": "Please enter mobile number",
+    "enterValidIndianMobileNumber": "Enter a valid Indian mobile number",
+      "agencyRequired": "Agency Required",
+  "pleaseAssignAgencyToProceed": "Please assign an agency to proceed with the customer form."
+
+
+
+
 
 
 

@@ -75,6 +75,14 @@ class Agentscreen extends StatefulWidget {
 }
 
 class _AgentscreenState extends State<Agentscreen> {
+
+
+  bool _isValidatingToken = false;
+bool _isLoggingOut = false;
+
+
+  AppLocalizations get localizations =>
+    AppLocalizations.of(context) ?? AppLocalizationsEn();
   Future<void> openCustomerForm() async {
   // Check whether an agency is selected.
   if (_selectedAgency == null ||
@@ -83,16 +91,16 @@ class _AgentscreenState extends State<Agentscreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text("Agency Required"),
-          content: const Text(
-            "Please assign an agency to proceed with the customer form.",
+          title:  Text(localizations.agencyRequired),
+          content:  Text(
+            localizations.pleaseAssignAgencyToProceed,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
               },
-              child: const Text("OK"),
+              child: Text(localizations.ok),
             ),
           ],
         );
@@ -627,8 +635,10 @@ Future<void> _initializeData() async {
     //   return;
     // }
 
-final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+final DateTime yesterday = DateTime.now().subtract(const Duration(days: 1));
 
+final String fromDate = DateFormat('yyyy-MM-dd').format(yesterday);
+final String toDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
 
 
@@ -639,11 +649,18 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
   "params": {
     "token": token,
     "user_id": userId,
-    "from_date": today,
-    "to_date": today,
+   "from_date": fromDate,
+"to_date": toDate,
   }
 }),
     );
+
+
+    debugPrint("========== SELFIE TIMES API ==========");
+debugPrint("API URL: ${CommonApiClass.todayselfies}");
+debugPrint("STATUS CODE: ${response.statusCode}");
+debugPrint("RESPONSE BODY: ${response.body}");
+debugPrint("======================================");
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
@@ -983,66 +1000,99 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
 //     _showErrorSnackBar("Unable to stop work. Please try again.");
 //   }
 // }
-  void startTokenValidation() {
-    _sessionCheckTimer?.cancel();
-    validateToken();
-    _sessionCheckTimer =
-        Timer.periodic(const Duration(minutes: 5), (_) => validateToken());
+ void startTokenValidation() {
+  _sessionCheckTimer?.cancel();
+
+  // Initial validation
+  validateToken();
+
+  // Validate every 5 minutes
+  _sessionCheckTimer = Timer.periodic(
+    const Duration(minutes: 5),
+    (_) {
+      if (mounted) {
+        validateToken();
+      }
+    },
+  );
+}
+Future<void> validateToken() async {
+  if (_isValidatingToken || _isLoggingOut || !mounted) {
+    return;
   }
 
-  Future<void> validateToken() async {
+  _isValidatingToken = true;
+
+  try {
     final prefs = await SharedPreferences.getInstance();
+
     final token = prefs.getString('apikey');
     final sessionId = prefs.getString('session_id');
 
     if (token == null || token.isEmpty) {
-      forceLogout("Session expired or invalid token.");
+      await forceLogout("Session expired. Please login again.");
       return;
     }
 
-    const maxRetries = 3;
-    int retryCount = 0;
+    try {
+      final response = await http
+          .post(
+            Uri.parse(
+              "https://salesrep.esanchaya.com/token_validation",
+            ),
+            headers: {
+              "Content-Type": "application/json",
+              if (sessionId != null && sessionId.isNotEmpty)
+                "Cookie": "session_id=$sessionId",
+            },
+            body: jsonEncode({
+              "params": {
+                "token": token,
+              }
+            }),
+          )
+          .timeout(const Duration(seconds: 15));
 
-    while (retryCount < maxRetries) {
-      try {
-        final response = await http.post(
-          Uri.parse("https://salesrep.esanchaya.com/token_validation"),
-          headers: {
-            "Content-Type": "application/json",
-            "Cookie": "session_id=${sessionId ?? ''}",
-          },
-          body: jsonEncode({
-            "params": {"token": token}
-          }),
-        );
+      debugPrint("TOKEN VALIDATION STATUS: ${response.statusCode}");
+      debugPrint("TOKEN VALIDATION RESPONSE: ${response.body}");
 
-        if (response.statusCode == 200) {
-          final result = jsonDecode(response.body)['result'];
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
 
-          if (result['success'] != true) {
-            forceLogout(
+        final result = data['result'];
+
+        if (result is Map<String, dynamic>) {
+          if (result['success'] == false) {
+            await forceLogout(
               "Session expired. You may have logged in on another device.",
             );
+          } else if (result['success'] == true) {
+            debugPrint("Token validation successful");
+          } else {
+            debugPrint("Unexpected token validation response");
           }
-          return;
         } else {
-          throw Exception("Server error: ${response.statusCode}");
+          debugPrint("Invalid token validation response format");
         }
-      } catch (e) {
-        retryCount++;
-        debugPrint("Token validation failed (attempt $retryCount): $e");
-
-        if (retryCount >= maxRetries) {
-          forceLogout(
-            "Error validating session after $maxRetries attempts.",
-          );
-        } else {
-          await Future.delayed(const Duration(seconds: 5));
-        }
+      } else if (response.statusCode == 401 ||
+          response.statusCode == 403) {
+        await forceLogout("Session expired. Please login again.");
+      } else {
+        // Server errors should not automatically logout the user.
+        debugPrint(
+          "Token validation server error: ${response.statusCode}",
+        );
       }
+    } catch (e) {
+      // Network errors and timeouts should not cause logout.
+      debugPrint("Token validation network error: $e");
     }
+  } catch (e) {
+    debugPrint("Token validation error: $e");
+  } finally {
+    _isValidatingToken = false;
   }
-
+}
   // Future<void> syncPendingForms() async {
   //   if (!(await _isOnline())) {
   //     _showErrorSnackBar(
@@ -1210,20 +1260,32 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
   //     debugPrint("Failed to assign agency: ${response.statusCode}");
   //   }
   // }
+Future<void> forceLogout(String message) async {
+  if (_isLoggingOut || !mounted) return;
 
-  void forceLogout(String message) async {
-    debugPrint("Force Logout: $message");
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
-    if (mounted) {
-      _showErrorSnackBar(message);
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (_) => const Loginscreen()),
-        (route) => false,
-      );
-    }
-  }
+  _isLoggingOut = true;
+
+  debugPrint("Force Logout: $message");
+
+  _sessionCheckTimer?.cancel();
+
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.remove('apikey');
+  await prefs.remove('session_id');
+
+  if (!mounted) return;
+
+  _showErrorSnackBar(message);
+
+  Navigator.pushAndRemoveUntil(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const Loginscreen(),
+    ),
+    (route) => false,
+  );
+}
 
   Future<void> refreshData() async {
     if (mounted) {
@@ -1454,8 +1516,8 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
   @override
   Widget build(BuildContext context) {
+    
     final localeProvider = Provider.of<LocalizationProvider>(context);
-    final localizations = AppLocalizations.of(context) ?? AppLocalizationsEn();
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
