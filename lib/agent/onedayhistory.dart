@@ -220,24 +220,24 @@ class _OnedayhistoryState extends State<Onedayhistory> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _detailRow("staff", r.agentName),
-                _detailRow("Agency", r.agency),
+                _detailRow(localizations.staff, r.agentName),
+                _detailRow(localizations.agency, r.agency),
                 // _detailRow(localizations.agentlogin, r.agentLogin),
                 _detailRow(localizations.date, r.date),
                 _detailRow(localizations.time, r.time),
-                _detailRow("customer name", r.familyHeadName),
-                _detailRow("Age", r.age),
+                _detailRow(localizations.customerName, r.familyHeadName),
+                _detailRow(localizations.age, r.age),
                   _detailRow(localizations.mobilenumber, r.mobileNumber),
                 
                   
-                   Text("News paper Details:"),
-                   _detailRow("customer type", r.customerType),
+                   Text(localizations.newspaperDetails),
+                   _detailRow(localizations.customerType, r.customerType),
                    
-                    _detailRow(" previous newspaper", r.currentNewspaper),
-                       _detailRow("Start circulating", r.startCirculating),
-                       _detailRow("Quantity", r.quantity),
+                    _detailRow(localizations.previousNewspaper, r.currentNewspaper),
+                       _detailRow(localizations.startCirculating, r.startCirculating),
+                       _detailRow(localizations.quantity, r.quantity),
                     // _detailRow(" Start Circulation", r.startCirculating),
-                  
+
 
                 // _detailRow(localizations.fathersname, r.fatherName),
                 // _detailRow(localizations.mothername, r.motherName),
@@ -269,7 +269,7 @@ class _OnedayhistoryState extends State<Onedayhistory> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text("Location URL: ",
+                       Text("${localizations.locationUrl}: ",
                           style: TextStyle(fontWeight: FontWeight.w600)),
                       Expanded(
                         child: InkWell(
@@ -299,7 +299,7 @@ class _OnedayhistoryState extends State<Onedayhistory> {
                     
                 // 📷 Display image from base64 if available
                 if (r.faceBase64 != null && r.faceBase64!.isNotEmpty)
-                  _base64ImageWidget("Landmark photo", r.faceBase64!),
+                  _base64ImageWidget("${localizations.landmarkphoto}: ", r.faceBase64!),
               ],
             ),
           )

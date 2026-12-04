@@ -1424,17 +1424,17 @@ Future<void> forceLogout(String message) async {
                 ),
                 const SizedBox(height: 16),
                 const Divider(),
-                const Text(
-                  "Capture Location",
+                 Text(
+                  localizations.captureLocation,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text("Latitude: ${latitude ?? 'Not Available'}"),
+                Text("${localizations.latitude}: ${latitude ?? 'Not Available'}"),
                 const SizedBox(height: 6),
-                Text("Longitude: ${longitude ?? 'Not Available'}"),
+                Text("${localizations.longitude}: ${longitude ?? 'Not Available'}"),
                 const SizedBox(height: 12),
                 if (latitude != null &&
                     longitude != null &&
@@ -1473,7 +1473,7 @@ Future<void> forceLogout(String message) async {
                         }
                       },
                       icon: const Icon(Icons.location_on),
-                      label: const Text("View Location on Google Maps"),
+                      label: Text(localizations.viewLocationOnGoogleMaps),
                     ),
                   )
                 else

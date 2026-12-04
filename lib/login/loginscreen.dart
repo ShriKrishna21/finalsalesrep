@@ -35,14 +35,14 @@ class _LoginscreenState extends State<Loginscreen> {
     super.initState();
   }
 
-  Future<void> _checkAutoLogin() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool("isLoggedIn") ?? false) {
-      usernameController.text = prefs.getString("username") ?? "";
-      passwordController.text = prefs.getString("password") ?? "";
-      await loginUser();
-    }
-  }
+  // Future<void> _checkAutoLogin() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   if (prefs.getBool("isLoggedIn") ?? false) {
+  //     usernameController.text = prefs.getString("username") ?? "";
+  //     passwordController.text = prefs.getString("password") ?? "";
+  //     await loginUser();
+  //   }
+  // }
 
   String safeToString(dynamic value, {String defaultValue = ""}) {
     if (value == null) return defaultValue;

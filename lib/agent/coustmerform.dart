@@ -93,6 +93,9 @@ class Coustmer extends StatefulWidget {
 }
 
 class _CoustmerState extends State<Coustmer> {
+
+
+  String? _otpErrorMessage;
   File? faceImage;
   final ImagePicker _picker = ImagePicker();
   // bool _isOnline = false;
@@ -524,13 +527,12 @@ List<Map<String, String>> getCustomerTypes(
                     'OTP verified successfully')),
           );
           return true;
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-                content: Text(otpResponse.result?.message ?? 'Invalid OTP')),
-          );
-          return false;
-        }
+        }else {
+  _otpErrorMessage =
+      otpResponse.result?.message ?? 'Invalid OTP. Please try again.';
+
+  return false;
+}
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -546,75 +548,128 @@ List<Map<String, String>> getCustomerTypes(
     }
   }
 
-  void _showOtpDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Enter OTP'),
-          content: TextField(
-            controller: _otpController,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'OTP',
-              border: OutlineInputBorder(),
+void _showOtpDialog() {
+  _otpErrorMessage = null;
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext dialogContext) {
+      return StatefulBuilder(
+        builder: (context, dialogSetState) {
+          return AlertDialog(
+            title: const Text('Enter OTP'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: _otpController,
+                  keyboardType: TextInputType.number,
+                  maxLength: 4,
+                  decoration: InputDecoration(
+                    labelText: 'OTP',
+                    border: const OutlineInputBorder(),
+                    errorText: _otpErrorMessage,
+                  ),
+                  onChanged: (value) {
+                    if (_otpErrorMessage != null) {
+                      dialogSetState(() {
+                        _otpErrorMessage = null;
+                      });
+                    }
+                  },
+                ),
+              ],
             ),
-            maxLength: 4,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                _otpController.clear();
-              },
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: _isLoading
-                  ? null
-                  : () async {
-                      if (_otpController.text.isNotEmpty) {
-                        setState(() => _isLoading = true);
-                        final isVerified =
-                            await _verifyOtp(_otpController.text);
-                        setState(() => _isLoading = false);
-                        Navigator.of(context).pop();
+            actions: [
+              TextButton(
+                onPressed: _isLoading
+                    ? null
+                    : () {
+                        Navigator.of(dialogContext).pop();
                         _otpController.clear();
-                        if (isVerified) {
-                          await _submitForm();
+                      },
+                child: const Text('Cancel'),
+              ),
+
+              ElevatedButton(
+                onPressed: _isLoading
+                    ? null
+                    : () async {
+                        if (_otpController.text.trim().isEmpty) {
+                          dialogSetState(() {
+                            _otpErrorMessage = 'Please enter OTP';
+                          });
+                          return;
                         }
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Please enter OTP')),
-                        );
-                      }
-                    },
-              child: _isLoading
-                  ? const CircularProgressIndicator()
-                  : const Text('Verify'),
-            ),
-            TextButton(
-              onPressed: _isLoading
-                  ? null
-                  : () async {
-                      setState(() => _isLoading = true);
-                      final success = await _sendOtp();
-                      setState(() => _isLoading = false);
-                      if (success) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('OTP resent successfully')),
-                        );
-                      }
-                    },
-              child: const Text('Resend OTP'),
-            ),
-          ],
-        );
-      },
-    );
-  }
+
+                        if (_otpController.text.trim().length != 4) {
+                          dialogSetState(() {
+                            _otpErrorMessage = 'OTP must be 4 digits';
+                          });
+                          return;
+                        }
+
+                        setState(() => _isLoading = true);
+
+                        final isVerified =
+                            await _verifyOtp(_otpController.text.trim());
+
+                        if (!mounted) return;
+
+                        setState(() => _isLoading = false);
+
+                        if (isVerified) {
+                          Navigator.of(dialogContext).pop();
+                          _otpController.clear();
+
+                          await _submitForm();
+                        } else {
+                          dialogSetState(() {
+                            _otpErrorMessage =
+                                _otpErrorMessage ?? 'Invalid OTP. Please try again.';
+                          });
+                        }
+                      },
+                child: _isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Verify'),
+              ),
+
+              TextButton(
+                onPressed: _isLoading
+                    ? null
+                    : () async {
+                        setState(() => _isLoading = true);
+
+                        final success = await _sendOtp();
+
+                        if (!mounted) return;
+
+                        setState(() => _isLoading = false);
+
+                        if (success) {
+                          dialogSetState(() {
+                            _otpErrorMessage = null;
+                          });
+                          _otpController.clear();
+                        }
+                      },
+                child: const Text('Resend OTP'),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+}
+
+
 
   Future<void> _submitForm() async {
     setState(() {
@@ -1062,7 +1117,7 @@ List<Map<String, String>> getCustomerTypes(
                         child: textformfeild(
                           controller: streetnumber,
                           hunttext: localizations.streetnumbercannotbeempty,
-                          label: "Street No",
+                          label: localizations.streetNo,
                           need: true,
                           keyboardType: TextInputType.text,
                         ),
@@ -1233,6 +1288,8 @@ List<Map<String, String>> getCustomerTypes(
   );
 }).toList(),
                     onChanged: (String? newValue) {
+                                                  FocusScope.of(context).unfocus();
+
                       setState(() {
                         _selectedCustomerType = newValue;
                         if (newValue != "Conversion") {
@@ -1267,6 +1324,8 @@ List<Map<String, String>> getCustomerTypes(
   );
 }).toList(),
                       onChanged: (String? newValue) {
+                                                    FocusScope.of(context).unfocus();
+
                         setState(() {
                           _selectedPreviousNewspaper = newValue;
                           if (newValue != "Others") {
@@ -1369,6 +1428,8 @@ List<Map<String, String>> getCustomerTypes(
                         inactiveTrackColor: Colors.red,
                         value: _isemployed,
                         onChanged: (value) {
+                            FocusScope.of(context).unfocus();
+
                           setState(() {
                             _isemployed = value;
                             _selectedJobType = null;
@@ -1394,6 +1455,8 @@ List<Map<String, String>> getCustomerTypes(
   );
 }).toList(),
                       onChanged: (String? newValue) {
+                                                    FocusScope.of(context).unfocus();
+
                         setState(() {
                           _selectedJobType = newValue;
                           _selectedGovDepartment = null;
@@ -1509,87 +1572,169 @@ List<Map<String, String>> getCustomerTypes(
                       ),
                     ],
                   ],
-                  if (!_isemployed)
-                    DropdownButtonFormField<String>(
-                      value: _selectedproffesion,
-                      hint: Text(localizations.profession),
-                      isExpanded: true,
-items: getProfessions(localizations).map((item) {
-  return DropdownMenuItem<String>(
-    value: item['value'],
-    child: Text(item['label']!),
-  );
-}).toList(),
-                      onChanged: (String? newValue) {
-                        setState(() {
-                          _selectedproffesion = newValue;
-                        });
-                      },
-                      decoration: InputDecoration(
-                        labelText: localizations.profession,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+       if (!_isemployed)
+  FormField<String>(
+    initialValue: _selectedproffesion,
+    validator: (value) {
+      if (value == null || value.isEmpty) {
+        return "Please select a profession";
+      }
+      return null;
+    },
+    builder: (field) {
+      final selectedProfession = getProfessions(localizations)
+          .where((item) => item['value'] == _selectedproffesion)
+          .firstOrNull;
+
+      return InkWell(
+        onTap: () async {
+          // First close the mobile keyboard
+          FocusManager.instance.primaryFocus?.unfocus();
+
+          // Wait until keyboard is completely closed
+          await Future.delayed(
+            const Duration(milliseconds: 300),
+          );
+
+          if (!mounted) return;
+
+          final selected = await showModalBottomSheet<String>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.white,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
+            ),
+            builder: (context) {
+              final professions = getProfessions(localizations);
+
+              return SafeArea(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text(
+                        "Select Profession",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
+                    ...professions.map((item) {
+                      return ListTile(
+                        title: Text(item['label']!),
+                        onTap: () {
+                          Navigator.pop(context, item['value']);
+                        },
+                      );
+                    }),
+                  ],
+                ),
+              );
+            },
+          );
+
+          if (selected != null && mounted) {
+            setState(() {
+              _selectedproffesion = selected;
+            });
+
+            field.didChange(selected);
+          }
+        },
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: localizations.profession,
+            border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+            ),
+            suffixIcon: const Icon(Icons.arrow_drop_down),
+            errorText: field.errorText,
+          ),
+          child: Text(
+            selectedProfession?['label'] ?? localizations.profession,
+            style: TextStyle(
+              fontSize: 16,
+              color: selectedProfession == null
+                  ? Colors.grey
+                  : Colors.black,
+            ),
+          ),
+        ),
+      );
+    },
+  ),
                   const SizedBox(height: 20),
 
-                  TextFormField(
-                    controller: mobile,
-                    maxLength: 10,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(10),
-                    ],
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
-                      ),
-                      counterText: '',
-                      label: RichText(
-                        text: TextSpan(
-                          text: localizations.mobilenumber,
-                          style: const TextStyle(color: Colors.black54),
-                          children: const [
-                            TextSpan(
-                              text: ' *',
-                              style: TextStyle(color: Colors.red),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return localizations.pleaseEnterMobileNumber;
-                      }
+               TextFormField(
+  controller: mobile,
+  maxLength: 10,
+  keyboardType: TextInputType.number,
+  textInputAction: TextInputAction.done,
 
-                      if (value.length != 10) {
-                        return "Mobile number must be exactly 10 digits";
-                      }
+  onFieldSubmitted: (_) {
+    FocusScope.of(context).unfocus();
+  },
 
-                      if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(value)) {
-                        return localizations.enterValidIndianMobileNumber;
-                      }
+  inputFormatters: <TextInputFormatter>[
+    FilteringTextInputFormatter.digitsOnly,
+    LengthLimitingTextInputFormatter(10),
+  ],
 
-                      if (RegExp(r'^(\d)\1{9}$').hasMatch(value)) {
-                        return "Repeated numbers are not allowed";
-                      }
+  decoration: InputDecoration(
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+    ),
+    counterText: '',
+    label: RichText(
+      text: TextSpan(
+        text: localizations.mobilenumber,
+        style: const TextStyle(color: Colors.black54),
+        children: const [
+          TextSpan(
+            text: ' *',
+            style: TextStyle(color: Colors.red),
+          ),
+        ],
+      ),
+    ),
+  ),
 
-                      if ([
-                        "1234567890",
-                        "0123456789",
-                        "9876543210",
-                        "0987654321",
-                      ].contains(value)) {
-                        return "Sequential numbers are not allowed";
-                      }
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return localizations.pleaseEnterMobileNumber;
+    }
 
-                      return null;
-                    },
-                  ),
+    if (value.length != 10) {
+      return "Mobile number must be exactly 10 digits";
+    }
 
+    if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(value)) {
+      return localizations.enterValidIndianMobileNumber;
+    }
+
+    if (RegExp(r'^(\d)\1{9}$').hasMatch(value)) {
+      return "Repeated numbers are not allowed";
+    }
+
+    if ([
+      "1234567890",
+      "0123456789",
+      "9876543210",
+      "0987654321",
+    ].contains(value)) {
+      return "Sequential numbers are not allowed";
+    }
+
+    return null;
+  },
+),
+         
+         
                   const SizedBox(height: 20),
                   Center(
                     child: _isLoading

@@ -714,7 +714,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get stopwork => 'పనిని ఆపు';
 
   @override
-  String get agency => ' ఏజెన్సీ';
+  String get agency => 'ఏజెన్సీ';
 
   @override
   String get selectagency => ' ఏజెన్సీని ఎంచుకోండి';
@@ -910,4 +910,43 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get pleaseAssignAgencyToProceed =>
       'కస్టమర్ ఫారమ్‌ను కొనసాగించడానికి దయచేసి ఒక ఏజెన్సీని కేటాయించండి.';
+
+  @override
+  String get captureLocation => 'స్థానాన్ని గుర్తించండి';
+
+  @override
+  String get latitude => 'అక్షాంశం';
+
+  @override
+  String get longitude => 'రేఖాంశం';
+
+  @override
+  String get viewLocationOnGoogleMaps => 'Google Mapsలో స్థానాన్ని చూడండి';
+
+  @override
+  String get staff => 'సిబ్బంది';
+
+  @override
+  String get customerName => 'కస్టమర్ పేరు';
+
+  @override
+  String get mobileNumber => 'మొబైల్ నంబర్';
+
+  @override
+  String get newspaperDetails => 'వార్తాపత్రిక వివరాలు';
+
+  @override
+  String get customerType => 'కస్టమర్ రకం';
+
+  @override
+  String get previousNewspaper => 'గతంలో చదివిన వార్తాపత్రిక';
+
+  @override
+  String get startCirculating => 'పంపిణీ ప్రారంభ తేదీ';
+
+  @override
+  String get occupation => 'వృత్తి';
+
+  @override
+  String get locationUrl => 'స్థాన లింక్';
 }

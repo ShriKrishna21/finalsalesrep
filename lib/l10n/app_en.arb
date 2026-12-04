@@ -310,7 +310,25 @@
   "pleaseEnterMobileNumber": "Please enter mobile number",
     "enterValidIndianMobileNumber": "Enter a valid Indian mobile number",
       "agencyRequired": "Agency Required",
-  "pleaseAssignAgencyToProceed": "Please assign an agency to proceed with the customer form."
+  "pleaseAssignAgencyToProceed": "Please assign an agency to proceed with the customer form.",
+  "captureLocation": "Capture Location",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "viewLocationOnGoogleMaps": "View Location on Google Maps",
+    "staff": "Staff",
+  "agency": "Agency",
+  "customerName": "Customer Name",
+  "age": "Age",
+  "mobileNumber": "Mobile Number",
+  "newspaperDetails": "Newspaper Details",
+  "customerType": "Customer Type",
+  "previousNewspaper": "Previous Newspaper",
+  "startCirculating": "Start Circulating",
+  "occupation": "Occupation",
+      "locationUrl": "Location URL",
+        "quantity": "Quantity"
+
+
 
 
 
