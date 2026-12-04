@@ -310,39 +310,64 @@ class _CoustmerState extends State<Coustmer> {
       promoter.text = agents;
     });
 
-    try {
-      final response = await http.post(
-        Uri.parse(
-          "https://salesrep.esanchaya.com/api/get_current_pin_location",
-        ),
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({
-          "params": {
-            "token": agentapi,
-          }
-        }),
-      );
 
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final agencyModel = assignagencymodel.fromJson(data);
 
-        if (agencyModel.result?.success == true &&
-            agencyModel.result?.data != null) {
-          final agencyData = agencyModel.result!.data!;
-          final agencyText = "${agencyData.locationName ?? 'Unknown'}";
 
-          setState(() {
-            if (agency.text.isEmpty) {
-              agency.text = agencyText;
-            }
-          });
-        }
+
+
+   try {
+  final response = await http.post(
+    Uri.parse(
+      "https://salesrep.esanchaya.com/api/get_current_pin_location",
+    ),
+    headers: {"Content-Type": "application/json"},
+    body: jsonEncode({
+      "params": {
+        "token": agentapi,
       }
-    } catch (e) {
-      debugPrint("Error fetching agency: $e");
+    }),
+  );
+
+  if (response.statusCode == 200) {
+    final responseData = jsonDecode(response.body);
+    final agencyModel = assignagencymodel.fromJson(responseData);
+
+    if (agencyModel.result?.success == true &&
+        agencyModel.result?.data != null) {
+      final agencyData = agencyModel.result!.data!;
+
+      setState(() {
+        agency.text = agencyData.locationName ?? '';
+      });
+    } else {
+      setState(() {
+        agency.clear();
+      });
     }
   }
+} catch (e) {
+  debugPrint("Error fetching agency: $e");
+}
+
+
+
+
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
 
   Future<void> pickFaceImage() async {
     final XFile? img = await _picker.pickImage(

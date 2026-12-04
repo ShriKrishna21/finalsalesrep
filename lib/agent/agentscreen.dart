@@ -75,6 +75,49 @@ class Agentscreen extends StatefulWidget {
 }
 
 class _AgentscreenState extends State<Agentscreen> {
+  Future<void> openCustomerForm() async {
+  // Check whether an agency is selected.
+  if (_selectedAgency == null ||
+      _selectedAgencyController.text.trim().isEmpty) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text("Agency Required"),
+          content: const Text(
+            "Please assign an agency to proceed with the customer form.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: const Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+    return;
+  }
+
+  // Agency selected: allow customer form.
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => Coustmer(),
+    ),
+  );
+
+  if (mounted) {
+    await refreshData();
+  }
+}
+
+
+
+
+
   //offline
   // StreamSubscription<List<ConnectivityResult>>? _connSub;
   //  bool _syncingActions = false;
@@ -606,13 +649,27 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
       final data = jsonDecode(response.body);
       final selfieData = SelfieTimesResponse.fromJson(data);
 
-      if (selfieData.success) {
-        if (mounted) {
-          setState(() {
-            _selfieSessions = selfieData.sessions ?? [];
-          });
-        }
-      } else {
+   if (selfieData.success) {
+  final sessions = (selfieData.sessions ?? []).toList();
+
+  // Sort by start time: oldest first
+  sessions.sort((a, b) {
+    final timeA = DateTime.tryParse(a.startTime ?? '');
+    final timeB = DateTime.tryParse(b.startTime ?? '');
+
+    if (timeA == null && timeB == null) return 0;
+    if (timeA == null) return 1;
+    if (timeB == null) return -1;
+
+    return timeA.compareTo(timeB);
+  });
+
+  if (mounted) {
+    setState(() {
+      _selfieSessions = sessions;
+    });
+  }
+} else {
         _showErrorSnackBar("Failed to fetch selfie times");
       }
     } else {
@@ -1427,13 +1484,7 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
           FloatingActionButton.extended(
             heroTag: "customer_form",
             backgroundColor: Colors.white,
-            onPressed: isWorking
-                ? () async {
-                    await Navigator.push(
-                        context, MaterialPageRoute(builder: (_) => Coustmer()));
-                    await refreshData();
-                  }
-                : null,
+onPressed: isWorking ? openCustomerForm : null,
             label: Text(localizations.customerform,
                 style:
                     TextStyle(color: isWorking ? Colors.black : Colors.grey)),
@@ -1531,41 +1582,71 @@ final String today = DateFormat('yyyy-MM-dd').format(DateTime.now());
                       displayStringForOption: (Agencyy agency) {
                         return agency.locationName ?? agency.code ?? 'Unknown';
                       },
-                      fieldViewBuilder: (
-                        BuildContext context,
-                        TextEditingController fieldTextEditingController,
-                        FocusNode fieldFocusNode,
-                        VoidCallback onFieldSubmitted,
-                      ) {
-                        if (fieldTextEditingController.text.isEmpty &&
-                            _selectedAgencyController.text.isNotEmpty) {
-                          fieldTextEditingController.text =
-                              _selectedAgencyController.text;
-                        }
 
-                        return TextFormField(
-                          controller: fieldTextEditingController,
-                          focusNode: fieldFocusNode,
-                          decoration: InputDecoration(
-                            labelText: localizations.agency,
-                            hintText: _isLoadingAgencies
-                                ? localizations.loadingagencies
-                                : localizations.searchOrSelectAgency,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            prefixIcon: const Icon(Icons.search),
-                          ),
-                          onChanged: (value) {
-                            setState(() {
-                              _selectedAgencyId = null;
-                              _selectedAgency = null;
-                              _isOtherAgencySelected = false;
-                              _selectedAgencyController.text = value;
-                            });
-                          },
-                        );
-                      },
+
+
+                    fieldViewBuilder: (
+  BuildContext context,
+  TextEditingController fieldTextEditingController,
+  FocusNode fieldFocusNode,
+  VoidCallback onFieldSubmitted,
+) {
+  if (fieldTextEditingController.text.isEmpty &&
+      _selectedAgencyController.text.isNotEmpty) {
+    fieldTextEditingController.text = _selectedAgencyController.text;
+  }
+
+  return TextFormField(
+    controller: fieldTextEditingController,
+    focusNode: fieldFocusNode,
+    decoration: InputDecoration(
+      labelText: localizations.agency,
+      hintText: _isLoadingAgencies
+          ? localizations.loadingagencies
+          : localizations.searchOrSelectAgency,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      prefixIcon: const Icon(Icons.search),
+    ),
+
+    onChanged: (value) {
+      setState(() {
+        // Any manual editing invalidates the previous selection.
+        _selectedAgency = null;
+        _selectedAgencyId = null;
+        _isOtherAgencySelected = false;
+
+        _selectedAgencyController.text = value;
+
+        if (value.trim().isEmpty) {
+          _agencyNameController.clear();
+          _phoneController.clear();
+          _codeController.clear();
+          _unitController.clear();
+        }
+      });
+    },
+
+    onTapOutside: (_) {
+      if (fieldTextEditingController.text.trim().isEmpty) {
+        setState(() {
+          _selectedAgency = null;
+          _selectedAgencyId = null;
+          _isOtherAgencySelected = false;
+          _selectedAgencyController.clear();
+        });
+      }
+      fieldFocusNode.unfocus();
+    },
+  );
+},
+                      
+                      
+                      
+                      
+                      
+                      
                       onSelected: (Agencyy selection) {
                         setState(() {
                           _selectedAgency = selection;
