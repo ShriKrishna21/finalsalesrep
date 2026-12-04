@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseEnterMobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Please Enter Your Mobile Number'**
+  /// **'Please enter mobile number'**
   String get pleaseEnterMobileNumber;
 
   /// No description provided for @houseVisited.
@@ -1663,6 +1663,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enrollments'**
   String get enrollments;
+
+  /// No description provided for @newuser.
+  ///
+  /// In en, this message translates to:
+  /// **'New User'**
+  String get newuser;
+
+  /// No description provided for @conversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion'**
+  String get conversion;
+
+  /// No description provided for @oldeenaduuser.
+  ///
+  /// In en, this message translates to:
+  /// **'Old Eenadu User'**
+  String get oldeenaduuser;
+
+  /// No description provided for @sakshi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sakshi'**
+  String get sakshi;
+
+  /// No description provided for @andhraJyothi.
+  ///
+  /// In en, this message translates to:
+  /// **'Andhra Jyothi'**
+  String get andhraJyothi;
+
+  /// No description provided for @namastheTelangana.
+  ///
+  /// In en, this message translates to:
+  /// **'Namasthe Telangana'**
+  String get namastheTelangana;
+
+  /// No description provided for @deccanChronicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deccan Chronicle'**
+  String get deccanChronicle;
+
+  /// No description provided for @timesOfIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Times Of India'**
+  String get timesOfIndia;
+
+  /// No description provided for @theHindu.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hindu'**
+  String get theHindu;
+
+  /// No description provided for @others.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get others;
+
+  /// No description provided for @currentNewspaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Newspaper'**
+  String get currentNewspaper;
+
+  /// No description provided for @otherNewspaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Newspaper'**
+  String get otherNewspaper;
+
+  /// No description provided for @farmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer'**
+  String get farmer;
+
+  /// No description provided for @doctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get doctor;
+
+  /// No description provided for @teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get teacher;
+
+  /// No description provided for @lawyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawyer'**
+  String get lawyer;
+
+  /// No description provided for @artist.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist'**
+  String get artist;
+
+  /// No description provided for @jobType.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Type'**
+  String get jobType;
+
+  /// No description provided for @governmentJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Government Job'**
+  String get governmentJob;
+
+  /// No description provided for @privateJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Job'**
+  String get privateJob;
+
+  /// No description provided for @central.
+  ///
+  /// In en, this message translates to:
+  /// **'Central'**
+  String get central;
+
+  /// No description provided for @psu.
+  ///
+  /// In en, this message translates to:
+  /// **'PSU'**
+  String get psu;
+
+  /// No description provided for @state.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get state;
+
+  /// No description provided for @jobDesignation.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Designation'**
+  String get jobDesignation;
+
+  /// No description provided for @jobDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Department'**
+  String get jobDepartment;
+
+  /// No description provided for @nameCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name cannot be empty'**
+  String get nameCannotBeEmpty;
+
+  /// No description provided for @houseNumberCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'House number cannot be empty'**
+  String get houseNumberCannotBeEmpty;
+
+  /// No description provided for @ageCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Age cannot be empty'**
+  String get ageCannotBeEmpty;
+
+  /// No description provided for @pleaseSelectCustomerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select customer type'**
+  String get pleaseSelectCustomerType;
+
+  /// No description provided for @enterValidIndianMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Indian mobile number'**
+  String get enterValidIndianMobileNumber;
+
+  /// No description provided for @agencyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Agency Required'**
+  String get agencyRequired;
+
+  /// No description provided for @pleaseAssignAgencyToProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Please assign an agency to proceed with the customer form.'**
+  String get pleaseAssignAgencyToProceed;
 }
 
 class _AppLocalizationsDelegate

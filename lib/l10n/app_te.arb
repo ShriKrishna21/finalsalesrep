@@ -326,7 +326,48 @@
   "reasonfornottakingcannotbeempty": "తీసుకోకపోవడానికి కారణం ఖాళీగా ఉండకూడదు",
   "reasonfornotreadingcannotbeempty": "చదవకపోవడానికి కారణం ఖాళీగా ఉండకూడదు",
   "fieldcannotbeempty": "ఈ ఫీల్డ్ ఖాళీగా ఉండకూడదు",
-  "pleaseselectanagency": "దయచేసి ఏజెన్సీని ఎంచుకోండి"
+  "pleaseselectanagency": "దయచేసి ఏజెన్సీని ఎంచుకోండి",
+
+  "newuser":"కొత్త వినియోగదారుడు",
+  "conversion":"మార్పిడి",
+  "oldeenaduuser":"పాత ఈనాడు వినియోగదారుడు",
+   "sakshi": "సాక్షి",
+  "andhraJyothi": "ఆంధ్రజ్యోతి",
+  "namastheTelangana": "నమస్తే తెలంగాణ",
+  "deccanChronicle": "డెక్కన్ క్రానికల్",
+  "timesOfIndia": "టైమ్స్ ఆఫ్ ఇండియా",
+  "theHindu": "ది హిందూ",
+  "others": "ఇతరులు",
+   "currentNewspaper": "ప్రస్తుత వార్తాపత్రిక",
+  "otherNewspaper": "ఇతర వార్తాపత్రిక",
+   "farmer": "రైతు",
+  "doctor": "వైద్యుడు",
+  "teacher": "ఉపాధ్యాయుడు",
+  "lawyer": "న్యాయవాది",
+  "artist": "కళాకారుడు",
+    "jobType": "ఉద్యోగ రకం",
+    "governmentJob": "ప్రభుత్వ ఉద్యోగం",
+  "privateJob": "ప్రైవేట్ ఉద్యోగం",
+  "central": "కేంద్ర ప్రభుత్వం",
+  "psu": "ప్రభుత్వ రంగ సంస్థ",
+  "state": "రాష్ట్ర ప్రభుత్వం",
+  "governmentJob": "ప్రభుత్వ ఉద్యోగం",
+  "jobDesignation": "ఉద్యోగ హోదా",
+  "jobDepartment": "ఉద్యోగ శాఖ",
+    "houseNumber": "ఇంటి నంబర్",
+     "nameCannotBeEmpty": "పేరు ఖాళీగా ఉండకూడదు",
+  "houseNumberCannotBeEmpty": "ఇంటి నంబర్ ఖాళీగా ఉండకూడదు",
+  "ageCannotBeEmpty": "వయస్సు ఖాళీగా ఉండకూడదు",
+  "pleaseSelectCustomerType": "దయచేసి కస్టమర్ రకాన్ని ఎంచుకోండి",
+  "pleaseEnterMobileNumber": "దయచేసి మొబైల్ నంబర్ నమోదు చేయండి",
+    "enterValidIndianMobileNumber": "చెల్లుబాటు అయ్యే భారతీయ మొబైల్ నంబర్‌ను నమోదు చేయండి",
+     "agencyRequired": "ఏజెన్సీ అవసరం",
+  "pleaseAssignAgencyToProceed": "కస్టమర్ ఫారమ్‌ను కొనసాగించడానికి దయచేసి ఒక ఏజెన్సీని కేటాయించండి."
+
+
+
+
+
 }
 
 

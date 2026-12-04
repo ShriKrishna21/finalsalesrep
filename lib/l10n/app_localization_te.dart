@@ -260,7 +260,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pleaseEnterAddressName => 'దయచేసి చిరునామా పేరు నమోదు చేయండి';
 
   @override
-  String get pleaseEnterMobileNumber => 'దయచేసి మీ మొబైల్ నంబర్ నమోదు చేయండి';
+  String get pleaseEnterMobileNumber => 'దయచేసి మొబైల్ నంబర్ నమోదు చేయండి';
 
   @override
   String get houseVisited => 'పర్యటించిన ఇళ్లు';
@@ -812,4 +812,102 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get enrollments => 'నమోదులు';
+
+  @override
+  String get newuser => 'కొత్త వినియోగదారుడు';
+
+  @override
+  String get conversion => 'మార్పిడి';
+
+  @override
+  String get oldeenaduuser => 'పాత ఈనాడు వినియోగదారుడు';
+
+  @override
+  String get sakshi => 'సాక్షి';
+
+  @override
+  String get andhraJyothi => 'ఆంధ్రజ్యోతి';
+
+  @override
+  String get namastheTelangana => 'నమస్తే తెలంగాణ';
+
+  @override
+  String get deccanChronicle => 'డెక్కన్ క్రానికల్';
+
+  @override
+  String get timesOfIndia => 'టైమ్స్ ఆఫ్ ఇండియా';
+
+  @override
+  String get theHindu => 'ది హిందూ';
+
+  @override
+  String get others => 'ఇతరులు';
+
+  @override
+  String get currentNewspaper => 'ప్రస్తుత వార్తాపత్రిక';
+
+  @override
+  String get otherNewspaper => 'ఇతర వార్తాపత్రిక';
+
+  @override
+  String get farmer => 'రైతు';
+
+  @override
+  String get doctor => 'వైద్యుడు';
+
+  @override
+  String get teacher => 'ఉపాధ్యాయుడు';
+
+  @override
+  String get lawyer => 'న్యాయవాది';
+
+  @override
+  String get artist => 'కళాకారుడు';
+
+  @override
+  String get jobType => 'ఉద్యోగ రకం';
+
+  @override
+  String get governmentJob => 'ప్రభుత్వ ఉద్యోగం';
+
+  @override
+  String get privateJob => 'ప్రైవేట్ ఉద్యోగం';
+
+  @override
+  String get central => 'కేంద్ర ప్రభుత్వం';
+
+  @override
+  String get psu => 'ప్రభుత్వ రంగ సంస్థ';
+
+  @override
+  String get state => 'రాష్ట్ర ప్రభుత్వం';
+
+  @override
+  String get jobDesignation => 'ఉద్యోగ హోదా';
+
+  @override
+  String get jobDepartment => 'ఉద్యోగ శాఖ';
+
+  @override
+  String get nameCannotBeEmpty => 'పేరు ఖాళీగా ఉండకూడదు';
+
+  @override
+  String get houseNumberCannotBeEmpty => 'ఇంటి నంబర్ ఖాళీగా ఉండకూడదు';
+
+  @override
+  String get ageCannotBeEmpty => 'వయస్సు ఖాళీగా ఉండకూడదు';
+
+  @override
+  String get pleaseSelectCustomerType => 'దయచేసి కస్టమర్ రకాన్ని ఎంచుకోండి';
+
+  @override
+  String get enterValidIndianMobileNumber =>
+      'చెల్లుబాటు అయ్యే భారతీయ మొబైల్ నంబర్‌ను నమోదు చేయండి';
+
+  @override
+  String get agencyRequired => 'ఏజెన్సీ అవసరం';
+
+  @override
+  String get pleaseAssignAgencyToProceed =>
+      'కస్టమర్ ఫారమ్‌ను కొనసాగించడానికి దయచేసి ఒక ఏజెన్సీని కేటాయించండి.';
 }

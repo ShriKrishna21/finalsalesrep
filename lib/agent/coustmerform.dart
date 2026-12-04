@@ -5,6 +5,7 @@ import 'package:finalsalesrep/common_api_class.dart';
 import 'package:finalsalesrep/l10n/app_localization.dart';
 import 'package:finalsalesrep/modelclasses/assignagency.dart';
 import 'package:finalsalesrep/modelclasses/agencymodel.dart';
+import 'package:flutter/services.dart';
 
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -145,8 +146,20 @@ class _CoustmerState extends State<Coustmer> {
   TextEditingController quantityController = TextEditingController(text: "1");
   int quantity = 1;
   String agents = '';
-  List<String> jobTypes = ["government_job", "private_job"];
-  List<String> govDepartments = ["Central", "PSU", "State"];
+ List<Map<String, String>> getJobTypes(AppLocalizations localizations) {
+  return [
+    {'value': 'government_job', 'label': localizations.governmentJob},
+    {'value': 'private_job', 'label': localizations.privateJob},
+  ];
+}
+
+List<Map<String, String>> getGovDepartments(AppLocalizations localizations) {
+  return [
+    {'value': 'Central', 'label': localizations.central},
+    {'value': 'PSU', 'label': localizations.psu},
+    {'value': 'State', 'label': localizations.state},
+  ];
+}
   List<String> privateJobProfessions = [
     "Software Engineer",
     "Accountant",
@@ -160,17 +173,38 @@ class _CoustmerState extends State<Coustmer> {
     "Engineer",
     "Other"
   ];
-  List<String> proffesion = ["farmer", "doctor", "teacher", "lawyer", "Artist"];
-  List<String> previousNewspapers = [
-    "Sakshi",
-    "Andhra Jyothi",
-    "Namasthe Telangana",
-    "Deccan Chronicle",
-    "Times Of India",
-    "The Hindu",
-    "Others"
+List<Map<String, String>> getProfessions(AppLocalizations localizations) {
+  return [
+    {'value': 'farmer', 'label': localizations.farmer},
+    {'value': 'doctor', 'label': localizations.doctor},
+    {'value': 'teacher', 'label': localizations.teacher},
+    {'value': 'lawyer', 'label': localizations.lawyer},
+    {'value': 'Artist', 'label': localizations.artist},
   ];
-  List<String> customerTypes = ["New User", "Conversion", "Old Eenadu User"];
+}
+ 
+ 
+ List<Map<String, String>> getPreviousNewspapers(
+    AppLocalizations localizations) {
+  return [
+    {'value': 'Sakshi', 'label': localizations.sakshi},
+    {'value': 'Andhra Jyothi', 'label': localizations.andhraJyothi},
+    {'value': 'Namasthe Telangana', 'label': localizations.namastheTelangana},
+    {'value': 'Deccan Chronicle', 'label': localizations.deccanChronicle},
+    {'value': 'Times Of India', 'label': localizations.timesOfIndia},
+    {'value': 'The Hindu', 'label': localizations.theHindu},
+    {'value': 'Others', 'label': localizations.others},
+  ];
+}
+
+List<Map<String, String>> getCustomerTypes(
+    AppLocalizations localizations) {
+  return [
+    {'value': 'New User', 'label': localizations.newuser},
+    {'value': 'Conversion', 'label': localizations.conversion},
+    {'value': 'Old Eenadu User', 'label': localizations.oldeenaduuser},
+  ];
+}
   coustmerform? data;
   @override
   void initState() {
@@ -310,64 +344,40 @@ class _CoustmerState extends State<Coustmer> {
       promoter.text = agents;
     });
 
+    try {
+      final response = await http.post(
+        Uri.parse(
+          "https://salesrep.esanchaya.com/api/get_current_pin_location",
+        ),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "params": {
+            "token": agentapi,
+          }
+        }),
+      );
 
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        final agencyModel = assignagencymodel.fromJson(responseData);
 
+        if (agencyModel.result?.success == true &&
+            agencyModel.result?.data != null) {
+          final agencyData = agencyModel.result!.data!;
 
-
-
-   try {
-  final response = await http.post(
-    Uri.parse(
-      "https://salesrep.esanchaya.com/api/get_current_pin_location",
-    ),
-    headers: {"Content-Type": "application/json"},
-    body: jsonEncode({
-      "params": {
-        "token": agentapi,
+          setState(() {
+            agency.text = agencyData.locationName ?? '';
+          });
+        } else {
+          setState(() {
+            agency.clear();
+          });
+        }
       }
-    }),
-  );
-
-  if (response.statusCode == 200) {
-    final responseData = jsonDecode(response.body);
-    final agencyModel = assignagencymodel.fromJson(responseData);
-
-    if (agencyModel.result?.success == true &&
-        agencyModel.result?.data != null) {
-      final agencyData = agencyModel.result!.data!;
-
-      setState(() {
-        agency.text = agencyData.locationName ?? '';
-      });
-    } else {
-      setState(() {
-        agency.clear();
-      });
+    } catch (e) {
+      debugPrint("Error fetching agency: $e");
     }
   }
-} catch (e) {
-  debugPrint("Error fetching agency: $e");
-}
-
-
-
-
-
-
-
-
-
-
-
-  }
-
-
-
-
-
-
-
-
 
   Future<void> pickFaceImage() async {
     final XFile? img = await _picker.pickImage(
@@ -645,9 +655,11 @@ class _CoustmerState extends State<Coustmer> {
             "reason_for_not_taking_eenadu_newsPaper":
                 reason_for_not_taking_eenadu.text,
             "customer_type": _selectedCustomerType,
-            "current_newspaper": _selectedCustomerType == "Conversion"
-                ? (_selectedPreviousNewspaper ?? otherNewspaperController.text)
-                : null,
+          "current_newspaper": _selectedCustomerType == "Conversion"
+    ? (_selectedPreviousNewspaper == "Others"
+        ? otherNewspaperController.text.trim()
+        : _selectedPreviousNewspaper)
+    : null,
             "free_offer_15_days": _isofferTogle,
             "employed": _isemployed,
             "job_type": _selectedJobType,
@@ -790,7 +802,7 @@ class _CoustmerState extends State<Coustmer> {
     if (_selectedCustomerType == null) missing.add(localizations.customertype);
 
     // if (age.text.trim().isEmpty) missing.add(localizations.name);
-    if (hno.text.trim().isEmpty) missing.add("House Number");
+    if (hno.text.trim().isEmpty) missing.add(localizations.houseNumber);
     if (streetnumber.text.trim().isEmpty) missing.add(localizations.streetNo);
     if (faceImage == null) missing.add(localizations.landmarkphoto);
     if (mobile.text.trim().length != 10) {
@@ -965,20 +977,65 @@ class _CoustmerState extends State<Coustmer> {
                     ),
                   ),
                   const SizedBox(height: 5),
-                  textformfeild(
-                    controller: familyhead,
-                    label: localizations.name,
-                    need: true,
-                    hunttext: "Name cannot be empty",
-                  ),
-                  const SizedBox(height: 5),
-                  textformfeild(
-                    controller: age,
-                    label: localizations.age,
-                    need: true,
-                    hunttext: "Age cannot be empty",
-                    keyboardType: TextInputType.number,
-                  ),
+                TextFormField(
+  controller: familyhead,
+  keyboardType: TextInputType.name,
+  textCapitalization: TextCapitalization.words,
+  inputFormatters: [
+    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z ]')),
+  ],
+  decoration: InputDecoration(
+    labelText: "${localizations.name} *",
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+    ),
+  ),
+  validator: (value) {
+    if (value == null || value.trim().isEmpty) {
+      return localizations.nameCannotBeEmpty;
+    }
+
+    if (!RegExp(r"^[a-zA-Z]+(?: [a-zA-Z]+)*$").hasMatch(value.trim())) {
+      return "Only alphabets and spaces are allowed";
+    }
+
+    return null;
+  },
+),
+                  const SizedBox(height: 10),
+            TextFormField(
+  controller: age,
+  keyboardType: TextInputType.number,
+  maxLength: 2,
+  inputFormatters: [
+    FilteringTextInputFormatter.digitsOnly,
+    LengthLimitingTextInputFormatter(2),
+  ],
+  decoration: InputDecoration(
+    labelText: "${localizations.age} *",
+    counterText: '',
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+    ),
+  ),
+  validator: (value) {
+    if (value == null || value.trim().isEmpty) {
+      return localizations.ageCannotBeEmpty;
+    }
+
+    final ageValue = int.tryParse(value);
+
+    if (ageValue == null) {
+      return "Enter a valid age";
+    }
+
+    if (ageValue < 18 || ageValue > 99) {
+      return "Age must be between 18 and 99";
+    }
+
+    return null;
+  },
+),
                   const SizedBox(height: 5),
                   Text(
                     localizations.addressDetails,
@@ -996,7 +1053,7 @@ class _CoustmerState extends State<Coustmer> {
                           controller: hno,
                           label: localizations.houseNumber,
                           need: true,
-                          hunttext: "House number cannot be empty",
+                          hunttext: localizations.houseNumberCannotBeEmpty,
                           keyboardType: TextInputType.text,
                         ),
                       ),
@@ -1169,12 +1226,12 @@ class _CoustmerState extends State<Coustmer> {
                     value: _selectedCustomerType,
                     hint: Text(localizations.customertype),
                     isExpanded: true,
-                    items: customerTypes.map((String customerType) {
-                      return DropdownMenuItem<String>(
-                        value: customerType,
-                        child: Text(customerType),
-                      );
-                    }).toList(),
+                items: getCustomerTypes(localizations).map((item) {
+  return DropdownMenuItem<String>(
+    value: item['value'],
+    child: Text(item['label']!),
+  );
+}).toList(),
                     onChanged: (String? newValue) {
                       setState(() {
                         _selectedCustomerType = newValue;
@@ -1186,7 +1243,7 @@ class _CoustmerState extends State<Coustmer> {
                     },
                     validator: (value) {
                       if (value == null) {
-                        return "Please select customer type";
+                        return localizations.pleaseSelectCustomerType;
                       }
                       return null;
                     },
@@ -1201,14 +1258,14 @@ class _CoustmerState extends State<Coustmer> {
                     const SizedBox(height: 10),
                     DropdownButtonFormField<String>(
                       value: _selectedPreviousNewspaper,
-                      hint: const Text("Current Newspaper"),
+                      hint:  Text(localizations.currentNewspaper),
                       isExpanded: true,
-                      items: previousNewspapers.map((String newspaper) {
-                        return DropdownMenuItem<String>(
-                          value: newspaper,
-                          child: Text(newspaper),
-                        );
-                      }).toList(),
+                    items: getPreviousNewspapers(localizations).map((item) {
+  return DropdownMenuItem<String>(
+    value: item['value'],
+    child: Text(item['label']!),
+  );
+}).toList(),
                       onChanged: (String? newValue) {
                         setState(() {
                           _selectedPreviousNewspaper = newValue;
@@ -1221,14 +1278,16 @@ class _CoustmerState extends State<Coustmer> {
                         if (value == null) {
                           return "Please select a newspaper";
                         }
+
                         if (value == "Others" &&
-                            otherNewspaperController.text.isEmpty) {
+                            otherNewspaperController.text.trim().isEmpty) {
                           return "Please enter other newspaper name";
                         }
+
                         return null;
                       },
-                      decoration: const InputDecoration(
-                        labelText: "Current Newspaper",
+                      decoration:  InputDecoration(
+                        labelText: localizations.currentNewspaper,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                         ),
@@ -1236,12 +1295,22 @@ class _CoustmerState extends State<Coustmer> {
                     ),
                     if (_selectedPreviousNewspaper == "Others") ...[
                       const SizedBox(height: 10),
-                      textformfeild(
-                        hunttext: "Please enter other newspaper name",
+                      TextFormField(
                         controller: otherNewspaperController,
-                        label: "Other Newspaper",
-                        need: false,
                         keyboardType: TextInputType.text,
+                        textCapitalization: TextCapitalization.words,
+                        decoration: InputDecoration(
+                          labelText: localizations.otherNewspaper,
+                          border: const OutlineInputBorder(),
+                        ),
+                        validator: (value) {
+                          if (_selectedPreviousNewspaper == "Others" &&
+                              (value == null || value.trim().isEmpty)) {
+                            return "Please enter other newspaper name";
+                          }
+
+                          return null;
+                        },
                       ),
                     ],
                   ],
@@ -1316,14 +1385,14 @@ class _CoustmerState extends State<Coustmer> {
                   if (_isemployed)
                     DropdownButtonFormField<String>(
                       value: _selectedJobType,
-                      hint: const Text("Job Type"),
+                      hint:  Text(localizations.jobtype),
                       isExpanded: true,
-                      items: jobTypes.map((String job) {
-                        return DropdownMenuItem<String>(
-                          value: job,
-                          child: Text(job),
-                        );
-                      }).toList(),
+                  items: getJobTypes(localizations).map((item) {
+  return DropdownMenuItem<String>(
+    value: item['value'],
+    child: Text(item['label']!),
+  );
+}).toList(),
                       onChanged: (String? newValue) {
                         setState(() {
                           _selectedJobType = newValue;
@@ -1333,8 +1402,8 @@ class _CoustmerState extends State<Coustmer> {
                           _selectedPrivateProfession = null;
                         });
                       },
-                      decoration: const InputDecoration(
-                        labelText: "Job Type",
+                      decoration:  InputDecoration(
+                        labelText: localizations.jobtype,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                         ),
@@ -1346,19 +1415,19 @@ class _CoustmerState extends State<Coustmer> {
                       value: _selectedGovDepartment,
                       hint: const Text("Select Department"),
                       isExpanded: true,
-                      items: govDepartments.map((String dept) {
-                        return DropdownMenuItem<String>(
-                          value: dept,
-                          child: Text(dept),
-                        );
-                      }).toList(),
+                    items: getGovDepartments(localizations).map((item) {
+  return DropdownMenuItem<String>(
+    value: item['value'],
+    child: Text(item['label']!),
+  );
+}).toList(),
                       onChanged: (String? newValue) {
                         setState(() {
                           _selectedGovDepartment = newValue;
                         });
                       },
-                      decoration: const InputDecoration(
-                        labelText: "Government Job",
+                      decoration:  InputDecoration(
+                        labelText: localizations.governmentJob,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.all(Radius.circular(10)),
                         ),
@@ -1369,13 +1438,14 @@ class _CoustmerState extends State<Coustmer> {
                       textformfeild(
                         hunttext: "Field cannot be empty",
                         controller: job_designation,
-                        label: "Job Designation",
+                        label: localizations.jobDesignation
+,
                       ),
                       const SizedBox(height: 10),
                       textformfeild(
                         hunttext: "Field cannot be empty",
                         controller: job_proffesion,
-                        label: "Job Department",
+                        label: localizations.jobDepartment,
                       ),
                     ],
                   ],
@@ -1444,12 +1514,12 @@ class _CoustmerState extends State<Coustmer> {
                       value: _selectedproffesion,
                       hint: Text(localizations.profession),
                       isExpanded: true,
-                      items: proffesion.map((String item) {
-                        return DropdownMenuItem<String>(
-                          value: item,
-                          child: Text(item),
-                        );
-                      }).toList(),
+items: getProfessions(localizations).map((item) {
+  return DropdownMenuItem<String>(
+    value: item['value'],
+    child: Text(item['label']!),
+  );
+}).toList(),
                       onChanged: (String? newValue) {
                         setState(() {
                           _selectedproffesion = newValue;
@@ -1463,14 +1533,20 @@ class _CoustmerState extends State<Coustmer> {
                       ),
                     ),
                   const SizedBox(height: 20),
+
                   TextFormField(
                     controller: mobile,
                     maxLength: 10,
-                    keyboardType: TextInputType.phone,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(10),
+                    ],
                     decoration: InputDecoration(
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
                       ),
+                      counterText: '',
                       label: RichText(
                         text: TextSpan(
                           text: localizations.mobilenumber,
@@ -1485,12 +1561,35 @@ class _CoustmerState extends State<Coustmer> {
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.length != 10) {
-                        return "Mobile number must be 10 digits";
+                      if (value == null || value.isEmpty) {
+                        return localizations.pleaseEnterMobileNumber;
                       }
+
+                      if (value.length != 10) {
+                        return "Mobile number must be exactly 10 digits";
+                      }
+
+                      if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(value)) {
+                        return localizations.enterValidIndianMobileNumber;
+                      }
+
+                      if (RegExp(r'^(\d)\1{9}$').hasMatch(value)) {
+                        return "Repeated numbers are not allowed";
+                      }
+
+                      if ([
+                        "1234567890",
+                        "0123456789",
+                        "9876543210",
+                        "0987654321",
+                      ].contains(value)) {
+                        return "Sequential numbers are not allowed";
+                      }
+
                       return null;
                     },
                   ),
+
                   const SizedBox(height: 20),
                   Center(
                     child: _isLoading
