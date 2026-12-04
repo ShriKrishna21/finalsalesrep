@@ -761,11 +761,16 @@ class _CoustmerState extends State<Coustmer> {
     // Collect missing mandatory fields for the popup
     final List<String> missing = [];
     if (familyhead.text.trim().isEmpty) missing.add(localizations.name);
-    if (age.text.trim().isEmpty) missing.add(localizations.name);
-    if (hno.text.trim().isEmpty) missing.add(localizations.name);
+    if (age.text.trim().isEmpty) missing.add(localizations.age);
+    if (_selectedCustomerType == null) missing.add(localizations.customertype);
+
+    // if (age.text.trim().isEmpty) missing.add(localizations.name);
+    if (hno.text.trim().isEmpty) missing.add("House Number");
     if (streetnumber.text.trim().isEmpty) missing.add(localizations.streetNo);
     if (faceImage == null) missing.add(localizations.landmarkphoto);
-
+    if (mobile.text.trim().length != 10) {
+      missing.add('${localizations.mobilenumber} (10 digits)');
+    }
     if (missing.isNotEmpty) {
       _showMissingFieldsDialog(missing);
       return;
@@ -991,6 +996,7 @@ class _CoustmerState extends State<Coustmer> {
                           controller: city,
                           label: localizations.city,
                           keyboardType: TextInputType.text,
+                          readOnly: true,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -1001,6 +1007,7 @@ class _CoustmerState extends State<Coustmer> {
                           controller: pincode,
                           label: localizations.pinCode,
                           keyboardType: TextInputType.number,
+                          readOnly: true,
                         ),
                       ),
                     ],
@@ -1009,6 +1016,7 @@ class _CoustmerState extends State<Coustmer> {
                   textformfeild(
                     controller: adddress,
                     label: localizations.address,
+                    readOnly: true,
                   ),
                   const SizedBox(height: 10),
                   textformfeild(
@@ -1431,33 +1439,33 @@ class _CoustmerState extends State<Coustmer> {
                     ),
                   const SizedBox(height: 20),
                   TextFormField(
-  controller: mobile,
-  maxLength: 10,
-  keyboardType: TextInputType.phone,
-  decoration: InputDecoration(
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(10)),
-    ),
-    label: RichText(
-      text: TextSpan(
-        text: localizations.mobilenumber,
-        style: const TextStyle(color: Colors.black54),
-        children: const [
-          TextSpan(
-            text: ' *',
-            style: TextStyle(color: Colors.red),
-          ),
-        ],
-      ),
-    ),
-  ),
-  validator: (value) {
-    if (value == null || value.length != 10) {
-      return "Mobile number must be 10 digits";
-    }
-    return null;
-  },
-),
+                    controller: mobile,
+                    maxLength: 10,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                      label: RichText(
+                        text: TextSpan(
+                          text: localizations.mobilenumber,
+                          style: const TextStyle(color: Colors.black54),
+                          children: const [
+                            TextSpan(
+                              text: ' *',
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.length != 10) {
+                        return "Mobile number must be 10 digits";
+                      }
+                      return null;
+                    },
+                  ),
                   const SizedBox(height: 20),
                   Center(
                     child: _isLoading
