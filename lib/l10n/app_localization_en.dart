@@ -901,4 +901,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pleaseAssignAgencyToProceed =>
       'Please assign an agency to proceed with the customer form.';
+
+  @override
+  String get captureLocation => 'Capture Location';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get viewLocationOnGoogleMaps => 'View Location on Google Maps';
+
+  @override
+  String get staff => 'Staff';
+
+  @override
+  String get customerName => 'Customer Name';
+
+  @override
+  String get mobileNumber => 'Mobile Number';
+
+  @override
+  String get newspaperDetails => 'Newspaper Details';
+
+  @override
+  String get customerType => 'Customer Type';
+
+  @override
+  String get previousNewspaper => 'Previous Newspaper';
+
+  @override
+  String get startCirculating => 'Start Circulating';
+
+  @override
+  String get occupation => 'Occupation';
+
+  @override
+  String get locationUrl => 'Location URL';
 }

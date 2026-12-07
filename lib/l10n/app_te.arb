@@ -362,7 +362,25 @@
   "pleaseEnterMobileNumber": "దయచేసి మొబైల్ నంబర్ నమోదు చేయండి",
     "enterValidIndianMobileNumber": "చెల్లుబాటు అయ్యే భారతీయ మొబైల్ నంబర్‌ను నమోదు చేయండి",
      "agencyRequired": "ఏజెన్సీ అవసరం",
-  "pleaseAssignAgencyToProceed": "కస్టమర్ ఫారమ్‌ను కొనసాగించడానికి దయచేసి ఒక ఏజెన్సీని కేటాయించండి."
+  "pleaseAssignAgencyToProceed": "కస్టమర్ ఫారమ్‌ను కొనసాగించడానికి దయచేసి ఒక ఏజెన్సీని కేటాయించండి.",
+  "captureLocation": "స్థానాన్ని గుర్తించండి",
+  "latitude": "అక్షాంశం",
+  "longitude": "రేఖాంశం",
+  "viewLocationOnGoogleMaps": "Google Mapsలో స్థానాన్ని చూడండి",
+   "staff": "సిబ్బంది",
+  "agency": "ఏజెన్సీ",
+  "customerName": "కస్టమర్ పేరు",
+  "age": "వయస్సు",
+  "mobileNumber": "మొబైల్ నంబర్",
+  "newspaperDetails": "వార్తాపత్రిక వివరాలు",
+  "customerType": "కస్టమర్ రకం",
+  "previousNewspaper": "గతంలో చదివిన వార్తాపత్రిక",
+  "startCirculating": "పంపిణీ ప్రారంభ తేదీ",
+  "occupation": "వృత్తి",
+    "locationUrl": "స్థాన లింక్",
+      "quantity": "పరిమాణం"
+
+
 
 
 

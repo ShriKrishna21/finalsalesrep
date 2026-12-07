@@ -1855,6 +1855,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please assign an agency to proceed with the customer form.'**
   String get pleaseAssignAgencyToProceed;
+
+  /// No description provided for @captureLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Location'**
+  String get captureLocation;
+
+  /// No description provided for @latitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get latitude;
+
+  /// No description provided for @longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get longitude;
+
+  /// No description provided for @viewLocationOnGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'View Location on Google Maps'**
+  String get viewLocationOnGoogleMaps;
+
+  /// No description provided for @staff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staff;
+
+  /// No description provided for @customerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Name'**
+  String get customerName;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileNumber;
+
+  /// No description provided for @newspaperDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Newspaper Details'**
+  String get newspaperDetails;
+
+  /// No description provided for @customerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Type'**
+  String get customerType;
+
+  /// No description provided for @previousNewspaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Newspaper'**
+  String get previousNewspaper;
+
+  /// No description provided for @startCirculating.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Circulating'**
+  String get startCirculating;
+
+  /// No description provided for @occupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation'**
+  String get occupation;
+
+  /// No description provided for @locationUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Location URL'**
+  String get locationUrl;
 }
 
 class _AppLocalizationsDelegate

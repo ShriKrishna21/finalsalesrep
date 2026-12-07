@@ -289,7 +289,7 @@ class _HistorypageState extends State<Historypage> {
       elevation: 3,
       child: ExpansionTile(
         title: Text(
-          "customer Name: ${r.familyHeadName ?? 'N/A'}",
+          "${localizations.customerName}: ${r.familyHeadName ?? 'N/A'}",
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         children: [
@@ -298,17 +298,17 @@ class _HistorypageState extends State<Historypage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _detailRow("Staff", r.agentName),
-                _detailRow("Agency", r.agency),
+                _detailRow(localizations.staff, r.agentName),
+                _detailRow(localizations.agency, r.agency),
                 _detailRow(localizations.date, r.date),
                 _detailRow(localizations.time, r.time),
-                _detailRow("customer name", r.familyHeadName),
-                _detailRow("Age", r.age),
-                _detailRow("mobile Number", r.mobileNumber),
-                const Text("News-paper Details"),
-                _detailRow("Customer Type", r.customerType),
-                _detailRow("previous News-paper", r.currentNewspaper),
-                _detailRow("Start Circulating", r.startCirculating),
+                _detailRow(localizations.customerName, r.familyHeadName),
+                _detailRow(localizations.age, r.age),
+                _detailRow(localizations.mobileNumber, r.mobileNumber),
+                 Text(localizations.newspaperDetails),
+                _detailRow(localizations.customerType, r.customerType),
+                _detailRow(localizations.previousNewspaper, r.currentNewspaper),
+                _detailRow(localizations.startCirculating, r.startCirculating),
                 _detailRow(localizations.city, r.city),
                 _detailRow(localizations.address, r.address),
                 _detailRow(localizations.employed, _formatBool(r.employed)),
@@ -318,7 +318,7 @@ class _HistorypageState extends State<Historypage> {
                 //     localizations.readnewspaper, _formatBool(r.readNewspaper)),
                 // _detailRow(localizations.reasonfornottakingoffer,
                 //     r.reasonNotTakingOffer),
-                _detailRow("Occupation", _formatBool(r.occupation)),
+                _detailRow(localizations.occupation, _formatBool(r.occupation)),
                 _detailRow(localizations.jobtype, r.jobType),
                 _detailRow(localizations.jobWorkingstate,
                     _formatBool(r.jobWorkingState)),
@@ -331,7 +331,7 @@ class _HistorypageState extends State<Historypage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text("Location URL: ",
+                         Text("${localizations.locationUrl }   :",
                             style: TextStyle(fontWeight: FontWeight.w600)),
                         Expanded(
                           child: InkWell(
@@ -355,7 +355,7 @@ class _HistorypageState extends State<Historypage> {
                     ),
                   ),
                 if (r.faceBase64 != null && r.faceBase64!.isNotEmpty)
-                  _base64ImageWidget("Landmark photo", r.faceBase64!),
+                  _base64ImageWidget(localizations.landmarkphoto, r.faceBase64!),
               ],
             ),
           ),
