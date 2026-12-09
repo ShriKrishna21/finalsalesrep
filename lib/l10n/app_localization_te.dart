@@ -949,4 +949,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get locationUrl => 'స్థాన లింక్';
+
+  @override
+  String get copies => 'కాపీలు';
 }

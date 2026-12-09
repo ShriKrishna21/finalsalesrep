@@ -1233,7 +1233,7 @@ void _showOtpDialog() {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        localizations.quantity,
+                       localizations.copies,
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w500),
                       ),
