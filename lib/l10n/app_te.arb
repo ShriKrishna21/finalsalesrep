@@ -378,7 +378,9 @@
   "startCirculating": "పంపిణీ ప్రారంభ తేదీ",
   "occupation": "వృత్తి",
     "locationUrl": "స్థాన లింక్",
-      "quantity": "పరిమాణం"
+      "quantity": "పరిమాణం",
+        "copies": "కాపీలు"
+
 
 
 

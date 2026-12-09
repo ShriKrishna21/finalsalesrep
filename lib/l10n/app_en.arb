@@ -326,7 +326,9 @@
   "startCirculating": "Start Circulating",
   "occupation": "Occupation",
       "locationUrl": "Location URL",
-        "quantity": "Quantity"
+        "quantity": "Quantity",
+          "copies": "Copies"
+
 
 
 

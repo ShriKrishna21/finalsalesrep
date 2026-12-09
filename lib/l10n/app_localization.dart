@@ -1933,6 +1933,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location URL'**
   String get locationUrl;
+
+  /// No description provided for @copies.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies'**
+  String get copies;
 }
 
 class _AppLocalizationsDelegate

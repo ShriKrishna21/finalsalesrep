@@ -940,4 +940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationUrl => 'Location URL';
+
+  @override
+  String get copies => 'Copies';
 }
